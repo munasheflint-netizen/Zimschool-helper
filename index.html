@@ -24,4 +24,24 @@ p{color:#555; font-size:17px;}
 <div class="card" id="ask"><h3>❓ Ask A Question</h3><p>Stuck? Ask your friends and help each other!</p></div>
 <p style="font-size:12px; color:#999;">Made in Harare, Zimbabwe 🇿🇼</p>
 </body>
-</html>
+</html><!-- ASK FORM -->
+<div style="background:white; padding:20px; border-radius:15px; margin:20px 0;">
+<h3>Ask A Question 🤔</h3>
+<input id="qname" placeholder="Your Name" style="width:100%; padding:12px; margin:5px 0; border-radius:8px; border:1px solid #ddd;">
+<input id="qsubject" placeholder="Subject e.g. Maths" style="width:100%; padding:12px; margin:5px 0; border-radius:8px; border:1px solid #ddd;">
+<textarea id="qtext" placeholder="Type your question here..." style="width:100%; padding:12px; margin:5px 0; border-radius:8px; border:1px solid #ddd;"></textarea>
+<button onclick="sendQuestion()" style="width:100%; padding:14px; background:#22c55e; color:white; border:none; border-radius:10px; font-weight:bold;">Send Question</button>
+<p id="qmsg" style="text-align:center;"></p>
+</div>
+<script>
+async function sendQuestion() {
+const SUPABASE_URL = "https://zmajuafccdawywiadzdve.supabase.co";
+const SUPABASE_KEY = "sb_publishable_UwHLmhrMebVCQvhT7Zq9BA_3wwn5-AY
+const name = document.getElementById('qname').value;
+const subject = document.getElementById('qsubject').value;
+const question = document.getElementById('qtext').value;
+if(!question){document.getElementById('qmsg').innerText="Please type a question!";return;}
+const res = await fetch(SUPABASE_URL + "/rest/v1/questions", {method:"POST", headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"}, body: JSON.stringify({name:name, subject:subject, question:question})});
+if(res.ok){document.getElementById('qmsg').innerText="✅ Question sent! We will answer soon!"; document.getElementById('qtext').value="";} else {document.getElementById('qmsg').innerText="❌ Could not send. Try again.";}
+}
+</script>
