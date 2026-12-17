@@ -42,6 +42,6 @@ const subject = document.getElementById('qsubject').value;
 const question = document.getElementById('qtext').value;
 if(!question){document.getElementById('qmsg').innerText="Please type a question!";return;}
 const res = await fetch(SUPABASE_URL + "/rest/v1/questions", {method:"POST", headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"}, body: JSON.stringify({name:name, subject:subject, question:question})});
-if(res.ok){document.getElementById('qmsg').innerText="✅ Question sent! We will answer soon!"; document.getElementById('qtext').value="";} else {document.getElementById('qmsg').innerText="❌ Could not send. Try again.";}
+if(res.ok){document.getElementById('qmsg').innerText="✅ Question sent! We will answer soon!"; ...
 }
 </script>
